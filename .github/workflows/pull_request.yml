@@ -7,6 +7,8 @@ on:
       - releases/**
       - dev/**
     paths:
+      - .github/scripts/**
+      - .github/workflows/**
       - src/**
       - gradle/**
       - build.gradle
@@ -23,6 +25,9 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
+      - name: 校验 CI 版本判定脚本
+        run: python3 -m unittest discover -s .github/scripts
+
       - name: Read Properties
         id: properties
         uses: christian-draeger/read-properties@1.1.1
@@ -30,8 +35,8 @@ jobs:
           path: gradle.properties
           properties: 'mod_id mod_name java_version'
 
-      - name: Read Lib Version
-        id: lib_version
+      - name: Read Versions
+        id: versions
         uses: Gu-ZT/toml-reader-action@1.0.0
         with:
           file: gradle/libs.versions.toml
@@ -60,23 +65,27 @@ jobs:
       - name: Get Version
         id: version
         run: |
-          MESSAGE=$(ls build/libs/* | grep sources.jar -v | grep shadow.jar -v | grep slim.jar -v | awk -F '${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.lib_version.outputs.versions_minecraft }}-|.jar' '{print $2}')
+          MESSAGE=$(ls build/libs/* | grep sources.jar -v | grep shadow.jar -v | grep slim.jar -v | awk -F '${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.versions.outputs.versions_minecraft }}-|.jar' '{print $2}')
           echo "version=$MESSAGE" >> $GITHUB_OUTPUT
 
       - name: capture build artifacts
         uses: actions/upload-artifact@v4.3.3
         with:
           name: "${{ steps.properties.outputs.mod_name }} ${{ steps.version.outputs.version }}"
-          path: build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.lib_version.outputs.versions_minecraft }}-${{ steps.version.outputs.version }}.jar
+          path: build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.versions.outputs.versions_minecraft }}-${{ steps.version.outputs.version }}.jar
 
       - name: gametest
         uses: Anvil-Dev/dedicated-server-launch-test@universal
+        continue-on-error: false
         with:
           mods: |
-            build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.lib_version.outputs.versions_minecraft }}-${{ steps.version.outputs.version }}.jar
-          minecraft_version: ${{ steps.lib_version.outputs.versions_minecraft }}
+            build/libs/${{ steps.properties.outputs.mod_id }}-neoforge-${{ steps.versions.outputs.versions_minecraft }}-${{ steps.version.outputs.version }}.jar
+          minecraft_version: ${{ steps.versions.outputs.versions_minecraft }}
           mod_loader: 'neoforge'
-          loader_version: ${{ steps.lib_version.outputs.versions_neoForge }}
-          extra-mods: |
-            anvil-lib:${{ steps.lib_version.outputs.versions_anvillib }}
+          loader_version: ${{ steps.versions.outputs.versions_neoForge }}
+          maven-repos: |
+            https://server.cjsah.net:1002/maven/releases/
+          maven-mods: |
+            dev.anvilcraft.lib:anvillib-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_anvillib }}
+            dev.anvilcraft.resource:ageratum-neoforge-${{ steps.versions.outputs.versions_minecraft }}:${{ steps.versions.outputs.versions_ageratum }}
           quiet-setup: 'True'

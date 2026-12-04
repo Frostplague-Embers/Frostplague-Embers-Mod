@@ -1,6 +1,7 @@
 name: Feature request - 功能请求
 description: Suggest an idea for this project - 为这个项目推荐一个新想法
 title: "[Feature] "
+type: Feature
 labels:
   - 🪁 Enhancement
 
@@ -15,7 +16,7 @@ body:
     attributes:
       label: What new features do you want? - 你想要什么新功能？
       description: |
-        What new feature or change do you want? How does it improve the mod? Please tell us the requirements with a clear and detailed description, and attach screenshots if possible.
+        What new feature or change you want? How it improves? Please tell us the requirements with a clear and detailed description, put your screenshots if possible.
         你想要什么新功能或者什么改变？这会带来什么提升？请清晰而详细地描述你的需求，如果可以的话最好附带截图。
     validations:
       required: true
@@ -25,10 +26,7 @@ body:
     attributes:
       label: Checks - 检查项
       options:
-        - label: I have searched the [issue tracker](https://github.com/Frostplague-Embers/Frostplague-Embers-Mod/issues) and confirmed that there is no identical issue. 我已经搜索[问题追踪器](https://github.com/Frostplague-Embers/Frostplague-Embers-Mod/issues)并且确认没有相同的 Issue。
-          required: true
-        - label: I admit that I previously checked all options without thorough verification and directly submitted this Issue, and I agree that it can be closed directly. 我承认此前未充分核实便勾选了所有选项并直接提交此 Issue ，且同意该 Issue 可被直接关闭。
-        - label: I confirm that I am currently using the latest snapshot or release version of Frostplague Embers. If not, this issue can be closed directly. 我确认当前使用的是 Frostplague Embers 的最新快照版本或正式版本，若非如此，此 Issue 可被直接关闭。
-          required: true
         - label: I promise to provide a detailed description of the new feature I want, along with reasonable justification, rather than offering incomplete or vague information. 我承诺我会详细描述我想要的新功能，并附上合理的理由，而非提供不完整或模糊的信息。
-          required: true
+        - label: I have searched the [issue tracker](https://github.com/Frostplague-Embers/Frostplague-Embers-Mod/issues) and confirmed that there is no identical issue. 我已经搜索[问题追踪器](https://github.com/Frostplague-Embers/Frostplague-Embers-Mod/issues)并且确认没有相同的 Issue。
+        - label: I confirm that I am currently using the latest snapshot or LTS version of Frostplague Embers. If not, this issue can be closed directly. 我确认当前使用的是 Frostplague Embers 的最新快照版本或 LTS 版本，若非如此，此 Issue 可被直接关闭。
+        - label: I admit that I previously checked all options without thorough verification and directly submitted this Issue, and I agree that it can be closed directly. 我承认此前未充分核实便勾选了所有选项并直接提交此 Issue ，且同意该 Issue 可被直接关闭。
