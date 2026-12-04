@@ -1,0 +1,31 @@
+tasks.named("assemble") {
+    dependsOn tasks.jar
+    dependsOn tasks.sourcesJar
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = project.group
+            artifactId = project.base.archivesName.get()
+            version = project.version
+
+            from components.java
+
+            artifact sourcesJar
+        }
+    }
+
+    repositories {
+        def MAVEN_URL = System.getenv("MAVEN_URL")
+        if (MAVEN_URL != null) {
+            maven {
+                url MAVEN_URL
+                credentials {
+                    username System.getenv("MAVEN_USERNAME")
+                    password System.getenv("MAVEN_PASSWORD")
+                }
+            }
+        }
+    }
+}
